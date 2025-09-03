@@ -1,0 +1,84 @@
+{
+  "Fremen": {
+    "hp": 8,
+    "faces": [
+      "dodge",
+      "doubleUse",
+      "dash1",
+      "damagetrip1",
+      "backstab1",
+      "backstab1"
+    ],
+    "name": "Dessert Runner",
+    "mana": 2
+  },
+  "Templar": {
+    "hp": 12,
+    "faces": [
+      "shieldPristine",
+      "shieldPristine",
+      "meleeNormal",
+      "meleeNormal",
+      "meeleExert1",
+      "meeleExert1"
+    ],
+    "mana": 2
+  },
+  "Gunslinger": {
+    "hp": 6,
+    "faces": ["shot3", "piercing1", "shot6", "shot2", "shot1", "shot1"],
+    "mana": 2
+  },
+  "Goblin Archer": {
+    "hp": 12,
+    "faces": ["nothing", "shot6", "nothing", "shot3", "shot1", "shot6"]
+  },
+  "Goblin": {
+    "hp": 20,
+    "faces": ["poison1", "melee2", "nothing", "melee2", "melee7", "melee7"]
+  },
+  "Soldier": {
+    "hp": 16,
+    "faces": [
+      "meleeNormal",
+      "melee8",
+      "meleeNormal",
+      "melee8",
+      "melee7",
+      "melee7"
+    ]
+  },
+  "Slime": {
+    "hp": 26,
+    "faces": ["spin1", "spin1", "spin2", "spin1", "spin3", "spin2"]
+  },
+  "Knight": {
+    "hp": 30,
+    "faces": ["melee7", "spin2", "spin2", "melee7", "melee7", "spin1"]
+  },
+  "Sensei": {
+    "hp": 7,
+    "faces": ["damageMana", "mana1", "mana1", "clean1", "melee10", "melee10"],
+    "name": "Toshi Kojima",
+    "mana": 6,
+    "spells": ["poise"]
+  },
+  "Bard": {
+    "hp": 8,
+    "faces": [
+      "weaken",
+      "allShield",
+      "refreshMobility",
+      "heal1",
+      "manaAura",
+      "manaAura"
+    ],
+    "name": "Wandern",
+    "mana": 3,
+    "spells": ["wanderns_crescendo"]
+  },
+  "Militia": {
+    "hp": 5,
+    "faces": ["poison1", "poison1", "poison1", "poison1", "poison1", "poison1"]
+  }
+}
