@@ -1,4 +1,16 @@
+.delete {
+  padding: 0.5rem 1rem;
+  background-color: #ff4d4d;
+  color: white;
+}
 html,
 body {
   margin: 0;
+  padding: 10;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #090138;
 }

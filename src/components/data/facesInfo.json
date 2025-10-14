@@ -1,0 +1,289 @@
+{
+  "nothing": {
+    "pip": 0,
+    "keywords": [],
+    "action": "nothing",
+    "range": -2,
+    "animationFrame": 22
+  },
+  "meleeNormal": {
+    "pip": 1,
+    "keywords": [],
+    "action": "damage",
+    "range": 1,
+    "animationFrame": 7
+  },
+  "melee1": {
+    "pip": 1,
+    "keywords": ["Pristine", "Engage"],
+    "action": "damage",
+    "range": 1,
+    "animationFrame": 10
+  },
+  "melee2": {
+    "pip": 1,
+    "keywords": ["Engage"],
+    "action": "damage",
+    "range": 1,
+    "animationFrame": 8
+  },
+  "melee3": {
+    "pip": 1,
+    "keywords": ["Pristine"],
+    "action": "damage",
+    "range": 1,
+    "animationFrame": 9
+  },
+  "melee4": {
+    "pip": 2,
+    "keywords": ["AoE:Cleaver"],
+    "action": "damage",
+    "range": 1,
+    "animationFrame": 11
+  },
+  "melee5": {
+    "pip": 2,
+    "keywords": ["AoE:Spear"],
+    "action": "damage",
+    "range": 1,
+    "animationFrame": 12
+  },
+  "melee6": {
+    "pip": 2,
+    "keywords": ["AoE:Diamond"],
+    "action": "damage",
+    "range": 1,
+    "animationFrame": 22
+  },
+  "melee7": {
+    "pip": 2,
+    "keywords": ["AoE:Cleaver", "Telegraphed"],
+    "action": "damage",
+    "range": 1,
+    "animationFrame": 11
+  },
+  "melee8": {
+    "pip": 2,
+    "keywords": ["AoE:Spear", "Telegraphed"],
+    "action": "damage",
+    "range": 1,
+    "animationFrame": 12
+  },
+  "melee9": {
+    "pip": 2,
+    "keywords": ["AoE:Diamond", "Telegraphed"],
+    "action": "damage",
+    "range": 1,
+    "animationFrame": 22
+  },
+  "melee10": {
+    "pip": 2,
+    "keywords": [],
+    "action": "damage",
+    "range": 1,
+    "animationFrame": 7
+  },
+  "spin1": {
+    "pip": 1,
+    "keywords": ["AoE:Spin", "Telegraphed"],
+    "action": "damage",
+    "range": 1,
+    "animationFrame": 20
+  },
+  "spin2": {
+    "pip": 2,
+    "keywords": ["AoE:Spin", "Telegraphed"],
+    "action": "damage",
+    "range": 1,
+    "animationFrame": 20
+  },
+  "spin3": {
+    "pip": 3,
+    "keywords": ["AoE:Spin", "Telegraphed"],
+    "action": "damage",
+    "range": 1,
+    "animationFrame": 20
+  },
+  "forge1": {
+    "pip": 1,
+    "keywords": ["AoE:Spin", "boots"],
+    "action": "shield",
+    "range": 0,
+    "animationFrame": 22
+  },
+  "forge2": {
+    "pip": 2,
+    "keywords": ["AoE:Spin", "boots"],
+    "action": "shield",
+    "range": 0,
+    "animationFrame": 22
+  },
+  "shield1": {
+    "pip": 1,
+    "keywords": ["Cantrip"],
+    "action": "shield",
+    "range": 2,
+    "animationFrame": 2
+  },
+  "shield2": {
+    "pip": 1,
+    "keywords": ["Pristine", "Cantrip"],
+    "action": "shield",
+    "range": 2,
+    "animationFrame": 3
+  },
+  "shieldPristine": {
+    "pip": 2,
+    "keywords": ["Pristine"],
+    "action": "shield",
+    "range": 1,
+    "animationFrame": 2
+  },
+  "shield4": {
+    "pip": 1,
+    "keywords": ["Cantrip"],
+    "action": "shield",
+    "range": 2,
+    "animationFrame": 1
+  },
+  "heal1": {
+    "pip": 1,
+    "keywords": ["Cantrip"],
+    "action": "heal",
+    "range": 1,
+    "animationFrame": 6
+  },
+  "heal2": {
+    "pip": 2,
+    "keywords": [],
+    "action": "heal",
+    "range": 1,
+    "animationFrame": 5
+  },
+  "heal3": {
+    "pip": 2,
+    "keywords": [],
+    "action": "heal",
+    "range": 1,
+    "animationFrame": 5
+  },
+  "shot1": {
+    "pip": 1,
+    "keywords": ["Ranged", "Precision", "Piercing"],
+    "action": "damage",
+    "range": 4,
+    "animationFrame": 16
+  },
+  "shot2": {
+    "pip": 2,
+    "keywords": ["Ranged", "Precision"],
+    "action": "damage",
+    "range": 3,
+    "animationFrame": 15
+  },
+  "shot3": {
+    "pip": 1,
+    "keywords": ["Ranged", "AoE:Burst"],
+    "action": "damage",
+    "range": 3,
+    "animationFrame": 17
+  },
+  "shot4": {
+    "pip": 2,
+    "keywords": ["Ranged", "Telegraphed"],
+    "action": "damage",
+    "range": 3,
+    "animationFrame": 13
+  },
+  "shot5": {
+    "pip": 3,
+    "keywords": ["Ranged", "AoE:Burst", "Telegraphed"],
+    "action": "damage",
+    "range": 3,
+    "animationFrame": 17
+  },
+  "shot6": {
+    "pip": 3,
+    "keywords": ["Ranged"],
+    "action": "damage",
+    "range": 3,
+    "animationFrame": 13
+  },
+  "dodge": {
+    "pip": 0,
+    "keywords": [],
+    "action": "dodge",
+    "range": -1,
+    "animationFrame": 21
+  },
+  "doubleUse": {
+    "pip": 1,
+    "keywords": ["DoubleUse"],
+    "action": "damage",
+    "range": 1,
+    "animationFrame": 23
+  },
+  "mana1": {
+    "pip": 1,
+    "keywords": [],
+    "action": "mana",
+    "range": 2,
+    "animationFrame": 19
+  },
+  "mana2": {
+    "pip": 2,
+    "keywords": [],
+    "action": "mana",
+    "range": 2,
+    "animationFrame": 19
+  },
+  "mana3": {
+    "pip": 3,
+    "keywords": [],
+    "action": "mana",
+    "range": 2,
+    "animationFrame": 19
+  },
+  "damagetrip1": {
+    "pip": 1,
+    "keywords": ["Cantrip"],
+    "action": "damage",
+    "range": 1,
+    "animationFrame": 24
+  },
+  "manaAura": {
+    "pip": 1,
+    "keywords": ["AoE:Aura"],
+    "action": "mana",
+    "range": 1,
+    "animationFrame": 25
+  },
+  "allShield": {
+    "pip": 1,
+    "keywords": [],
+    "action": "shieldall",
+    "range": -1,
+    "animationFrame": 26
+  },
+  "meeleExert1": {
+    "pip": 3,
+    "keywords": ["Exert"],
+    "action": "damage",
+    "range": 1,
+    "animationFrame": 28
+  },
+  "refreshMobility": {
+    "pip": 0,
+    "keywords": [],
+    "action": "refresh",
+    "range": 3,
+    "animationFrame": 29
+  },
+  "weaken": {
+    "pip": 1,
+    "action": "damage",
+    "keywords": ["Weaken"],
+    "range": 1,
+    "animationFrame": 30
+  }
+}
