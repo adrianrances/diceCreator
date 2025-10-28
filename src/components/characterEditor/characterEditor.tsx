@@ -2,25 +2,13 @@
 import { useEffect, useState } from "react"
 import styles from "./styles.module.css"
 import Image from "next/image"
+import charactersData from "../data/characters.json"
+import facesData from "../data/facesInfo.json"
+import { FaceData, Faces, Character, FacesJson } from "../../types/faceData"
+import { useRouter } from "next/navigation"
 
-const imgMap: Record<string, string | null> = {
-  meleeNormal: "/dice30.png",
-  melee8: "/dice36.png",
-  shieldPristine: "/dice37.png",
-  shot1: "/dice42.png",
-  shot2: "/dice43.png",
-  heal3: "/dice44.png",
-  dodge: "/dice47.png",
-  nothing: null,
-}
-
-type Faces = {
-  first: string | null
-  second: string | null
-  three: string | null
-  four: string | null
-  five: string | null
-  six: string | null
+function getFrameImage(frame: number): string {
+  return `/dice${frame}.png`
 }
 
 const initialFaces: Faces = {
@@ -32,9 +20,22 @@ const initialFaces: Faces = {
   six: null,
 }
 
-type FacesJson = Record<string, FaceData>
-
 export default function CharacterEditor() {
+  const router = useRouter()
+  const exportJSON = (data: any, fileName: string) => {
+    const jsonString = JSON.stringify(data, null, 2)
+    const blob = new Blob([jsonString], { type: "application/json" })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement("a")
+    link.href = url
+    link.download = fileName
+    link.click()
+    URL.revokeObjectURL(url)
+  }
+  const goKeyword = () => router.push("/keywordEditor")
+  const goHome = () => router.push("/")
+  const goFace = () => router.push("/faceEditor")
+
   const [faces, setFaces] = useState<Faces>(initialFaces)
   const [hp, setHp] = useState(0)
   const [mana, setMana] = useState(0)
@@ -42,32 +43,39 @@ export default function CharacterEditor() {
   const [facesDict, setFacesDict] = useState<FacesJson>({})
   const [selectedFaceKey, setSelectedFaceKey] = useState<string | null>(null)
 
-  const [draggedImg, setDraggedImg] = useState<string | null>(null)
+  const [draggedKey, setDraggedKey] = useState<string | null>(null)
   const [sourceFace, setSourceFace] = useState<keyof Faces | null>(null)
   const [droppedInside, setDroppedInside] = useState(false)
 
-  const [charactersJson, setCharactersJson] = useState<Record<string, any>>({})
+  const [charactersJson, setCharactersJson] = useState<
+    Record<string, Character>
+  >({})
   const [selectedCharacter, setSelectedCharacter] = useState<string>("")
 
-  useEffect(() => {}, [])
+  useEffect(() => {
+    const savedChars = localStorage.getItem("characters")
+    if (savedChars) {
+      setCharactersJson(JSON.parse(savedChars))
+    } else {
+      setCharactersJson(charactersData)
+    }
+    setFacesDict(facesData)
+  }, [])
 
   const handleDragStart = (
     e: React.DragEvent,
-    img: string,
+    faceKey: string,
     faceId: keyof Faces | null = null,
   ) => {
-    setDraggedImg(img)
+    setDraggedKey(faceKey)
     setSourceFace(faceId)
     setDroppedInside(false)
   }
 
   const handleDrop = (e: React.DragEvent, faceId: keyof Faces) => {
     e.preventDefault()
-    if (draggedImg) {
-      setFaces((prev) => ({
-        ...prev,
-        [faceId]: draggedImg,
-      }))
+    if (draggedKey) {
+      setFaces((prev) => ({ ...prev, [faceId]: draggedKey }))
       setDroppedInside(true)
     }
   }
@@ -76,37 +84,43 @@ export default function CharacterEditor() {
 
   const handleDragEnd = () => {
     if (!droppedInside && sourceFace) {
-      setFaces((prev) => ({
-        ...prev,
-        [sourceFace]: null,
-      }))
+      setFaces((prev) => ({ ...prev, [sourceFace]: null }))
     }
-    setDraggedImg(null)
+    setDraggedKey(null)
     setSourceFace(null)
     setDroppedInside(false)
   }
 
-  const handleSave = async () => {
-    const facesAsNames = (Object.values(faces) as (string | null)[]).map(
-      (img) => {
-        const hit = Object.entries(imgMap).find(([, path]) => path === img)
-        return hit ? hit[0] : "nothing"
-      },
+  const handleSave = () => {
+    const facesAsKeys = (Object.values(faces) as (string | null)[]).map(
+      (key) => key || "nothing",
     )
 
     const updatedJson = {
       ...charactersJson,
-      [name || "Character"]: { hp, mana, faces: facesAsNames },
+      [name || "Character"]: { hp, mana, faces: facesAsKeys },
     }
 
     setCharactersJson(updatedJson)
+    localStorage.setItem("characters", JSON.stringify(updatedJson))
+    console.log("Personaje guardado en localStorage:", updatedJson)
+  }
+  const handleDelete = () => {
+    if (!selectedCharacter) return
 
-    // guardar en disco vía API
-    await fetch("/api/characters", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(updatedJson),
-    })
+    const updatedJson = { ...charactersJson }
+    delete updatedJson[selectedCharacter]
+
+    setCharactersJson(updatedJson)
+    localStorage.setItem("characters", JSON.stringify(updatedJson))
+
+    setSelectedCharacter("")
+    setName("")
+    setHp(0)
+    setMana(0)
+    setFaces(initialFaces)
+
+    console.log("Personaje borrado:", selectedCharacter)
   }
 
   const handleSelectCharacter = (charName: string) => {
@@ -120,7 +134,7 @@ export default function CharacterEditor() {
     const nextFaces: Faces = { ...initialFaces }
     const keys = Object.keys(nextFaces) as (keyof Faces)[]
     ;(data.faces as string[]).slice(0, keys.length).forEach((f, i) => {
-      nextFaces[keys[i]] = imgMap[f] || null
+      nextFaces[keys[i]] = f || null
     })
 
     setFaces(nextFaces)
@@ -128,20 +142,14 @@ export default function CharacterEditor() {
 
   const getFaceInfo = (faceKey: string | null) => {
     if (!faceKey) return null
-    return facesDict[faceKey] || null
+    return facesDict[faceKey] || facesDict["nothing"] || null
   }
-
-  const faceKeys = Object.keys(faces) as (keyof Faces)[]
-  const menuFaces = Object.entries(imgMap).filter(([k, v]) => v !== null) as [
-    string,
-    string,
-  ][]
 
   return (
     <main className={styles.main}>
-      <div className="characterInfo">
-        <div className="character">
-          <div className="life">
+      <div className={styles.characterInfo}>
+        <div className={styles.character}>
+          <div className={styles.life}>
             <input
               type="number"
               value={hp}
@@ -150,7 +158,7 @@ export default function CharacterEditor() {
             />
           </div>
 
-          <div className="mana">
+          <div className={styles.mana}>
             <input
               type="number"
               value={mana}
@@ -160,7 +168,7 @@ export default function CharacterEditor() {
           </div>
 
           <input
-            className="name"
+            className={styles.name}
             type="text"
             placeholder="Nombre"
             value={name}
@@ -168,6 +176,7 @@ export default function CharacterEditor() {
           />
 
           <input type="button" value="save" onClick={handleSave} />
+          <input type="button" value="delete" onClick={handleDelete} />
 
           <select
             value={selectedCharacter}
@@ -184,25 +193,18 @@ export default function CharacterEditor() {
             ))}
           </select>
         </div>
-        <div className="dice">
+
+        <div className={styles.dice}>
           <div
-            className="faces"
-            id="row"
+            className={styles.faces}
+            id={styles.row}
             onDrop={(e) => handleDrop(e, "first")}
             onDragOver={handleDragOver}
-            onClick={() =>
-              setSelectedFaceKey(
-                faces.first
-                  ? Object.entries(imgMap).find(
-                      ([_, v]) => v === faces.first,
-                    )![0]
-                  : null,
-              )
-            }
+            onClick={() => setSelectedFaceKey(faces.first)}
           >
-            {faces.first && (
+            {faces.first && getFaceInfo(faces.first) && (
               <Image
-                src={faces.first!}
+                src={getFrameImage(getFaceInfo(faces.first)!.animationFrame)}
                 alt="first"
                 width={50}
                 height={50}
@@ -213,26 +215,56 @@ export default function CharacterEditor() {
             )}
           </div>
 
-          <div className="column">
+          <div className={styles.column}>
             {["second", "three", "four"].map((faceId) => (
               <div
                 key={faceId}
-                className="faces"
+                className={styles.faces}
                 onDrop={(e) => handleDrop(e, faceId as keyof Faces)}
                 onDragOver={handleDragOver}
-                onClick={() =>
-                  setSelectedFaceKey(
-                    faces[faceId as keyof Faces]
-                      ? Object.entries(imgMap).find(
-                          ([, v]) => v === faces[faceId as keyof Faces],
-                        )![0]
-                      : null,
-                  )
-                }
+                onClick={() => setSelectedFaceKey(faces[faceId as keyof Faces])}
               >
-                {faces[faceId as keyof Faces] && (
+                {faces[faceId as keyof Faces] &&
+                  getFaceInfo(faces[faceId as keyof Faces]) && (
+                    <Image
+                      src={getFrameImage(
+                        getFaceInfo(faces[faceId as keyof Faces]!)!
+                          .animationFrame,
+                      )}
+                      alt={faceId}
+                      width={50}
+                      height={50}
+                      draggable
+                      onDragStart={(e) =>
+                        handleDragStart(
+                          e,
+                          faces[faceId as keyof Faces]!,
+                          faceId as keyof Faces,
+                        )
+                      }
+                      onDragEnd={handleDragEnd}
+                    />
+                  )}
+              </div>
+            ))}
+          </div>
+
+          {["five", "six"].map((faceId) => (
+            <div
+              key={faceId}
+              className={styles.faces}
+              id={styles.row}
+              onDrop={(e) => handleDrop(e, faceId as keyof Faces)}
+              onDragOver={handleDragOver}
+              onClick={() => setSelectedFaceKey(faces[faceId as keyof Faces])}
+            >
+              {faces[faceId as keyof Faces] &&
+                getFaceInfo(faces[faceId as keyof Faces]) && (
                   <Image
-                    src={faces[faceId as keyof Faces]!}
+                    src={getFrameImage(
+                      getFaceInfo(faces[faceId as keyof Faces]!)!
+                        .animationFrame,
+                    )}
                     alt={faceId}
                     width={50}
                     height={50}
@@ -247,66 +279,29 @@ export default function CharacterEditor() {
                     onDragEnd={handleDragEnd}
                   />
                 )}
-              </div>
-            ))}
-          </div>
-
-          {["five", "six"].map((faceId) => (
-            <div
-              key={faceId}
-              className="faces"
-              id="row"
-              onDrop={(e) => handleDrop(e, faceId as keyof Faces)}
-              onDragOver={handleDragOver}
-              onClick={() =>
-                setSelectedFaceKey(
-                  faces[faceId as keyof Faces]
-                    ? Object.entries(imgMap).find(
-                        ([, v]) => v === faces[faceId as keyof Faces],
-                      )![0]
-                    : null,
-                )
-              }
-            >
-              {faces[faceId as keyof Faces] && (
-                <Image
-                  src={faces[faceId as keyof Faces]!}
-                  alt={faceId}
-                  width={50}
-                  height={50}
-                  draggable
-                  onDragStart={(e) =>
-                    handleDragStart(
-                      e,
-                      faces[faceId as keyof Faces]!,
-                      faceId as keyof Faces,
-                    )
-                  }
-                  onDragEnd={handleDragEnd}
-                />
-              )}
             </div>
           ))}
         </div>
       </div>
-      <div className="faceControl">
-        <div className="facesMenu">
-          {menuFaces.map(([key, img]) => (
+
+      <div className={styles.faceControl}>
+        <div className={styles.facesMenu}>
+          {Object.keys(facesDict).map((key) => (
             <div key={key} style={{ textAlign: "center" }}>
               <Image
-                src={img}
+                src={`/dice${facesDict[key].animationFrame}.png`}
                 alt={key}
                 width={50}
                 height={50}
                 draggable
-                onDragStart={(e) => handleDragStart(e, img)}
+                onDragStart={(e) => handleDragStart(e, key)}
                 onClick={() => setSelectedFaceKey(key)}
               />
             </div>
           ))}
         </div>
 
-        <div className="facesInfo">
+        <div className={styles.facesInfo}>
           {selectedFaceKey && getFaceInfo(selectedFaceKey) ? (
             (() => {
               const info = getFaceInfo(selectedFaceKey)
@@ -328,6 +323,18 @@ export default function CharacterEditor() {
           ) : (
             <div>Selecciona una cara para ver su info</div>
           )}
+        </div>
+      </div>
+      <div>
+        <input type="button" onClick={goHome} value="home" />
+        <input type="button" onClick={goKeyword} value="keyword" />
+        <input type="button" onClick={goFace} value="Face" />
+        <div>
+          <input
+            type="button"
+            value="Export Characters"
+            onClick={() => exportJSON(charactersJson, "characters.json")}
+          />
         </div>
       </div>
     </main>

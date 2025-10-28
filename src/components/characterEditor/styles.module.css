@@ -1,19 +1,21 @@
-.character {
+.main .character {
   border: 2px solid black;
   padding: 10px;
   width: auto;
   height: auto;
-  min-height: 300px;
+  min-height: 360px;
+  background-color: gray;
 }
-.dice {
+.main .dice {
   border: 2px solid black;
   width: 230px;
   height: 200px;
   padding: 10px;
   display: flex;
+  background-color: gray;
 }
-.life {
-  border: 2px solid red;
+.main .life {
+  border: 2px solid #7b0000;
   width: 150px;
   height: 50px;
   margin: auto;
@@ -21,8 +23,8 @@
   background-color: red;
   display: flex;
 }
-.mana {
-  border: 2px solid blue;
+.main .mana {
+  border: 2px solid #00057b;
   width: 150px;
   height: 50px;
   margin: auto;
@@ -57,13 +59,13 @@
   text-align: center;
   box-sizing: border-box;
 }
-input[type="text"] {
+.main input[type="text"] {
   text-align: center;
   outline: none;
   font-size: 20px;
   padding: 0;
   color: aliceblue;
-  border: 2px solid green;
+  border: 2px solid #025f0f;
   background-color: green;
   width: 150px;
   height: 50px;
@@ -71,31 +73,31 @@ input[type="text"] {
   margin-top: 10px;
   display: flex;
 }
-input[type="button"] {
+.main input[type="button"] {
   width: 150px;
   height: 50px;
   margin: auto;
   margin-top: 10px;
 }
-select {
+.main select {
   width: 150px;
   height: 50px;
   margin: auto;
   margin-top: 10px;
 }
-input[type="file"] {
+.main input[type="file"] {
   width: 150px;
   height: 50px;
   margin: auto;
   margin-top: 10px;
 }
-.faces {
+.main .faces {
   border: 2px solid black;
   width: 50px;
   height: 50px;
   display: flex;
 }
-.facesMenu {
+.main .facesMenu {
   border: 2px solid black;
   width: 200px;
   height: 200px;
@@ -106,22 +108,24 @@ input[type="file"] {
   gap: 10px;
   justify-content: start;
   align-content: start;
+  overflow: auto;
+  background-color: gray;
 }
 
-.facesMenu .faces img {
+.main .facesMenu .faces img {
   width: 50px;
   height: 50px;
   cursor: grab;
 }
 
-.image {
+.main .image {
   width: 100%;
   height: 100%;
 }
-#row {
+.main #row {
   margin-top: 55px;
 }
-.faceControl {
+.main .faceControl {
   display: flex;
   flex-direction: column-reverse;
   height: 150px;
@@ -129,22 +133,27 @@ input[type="file"] {
   gap: 10px;
   min-height: 400;
 }
-.characterInfo {
+.main .characterInfo {
   display: flex;
   flex-direction: row;
   height: 150px;
   width: 400px;
   gap: 10px;
 }
-.master {
+.main {
   display: flex;
   height: auto;
   width: auto;
   gap: 50;
+  color: white;
 }
-.facesInfo {
+body {
+  background-color: #090138;
+}
+.main .facesInfo {
   border: 2px solid black;
   padding: 10px;
   max-width: 200px;
   min-height: 170px;
+  background-color: gray;
 }
